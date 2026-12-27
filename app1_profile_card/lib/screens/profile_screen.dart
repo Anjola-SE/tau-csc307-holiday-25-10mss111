@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../models/student.dart';
+import '../widgets/about_section.dart';
 import '../widgets/id_card.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -8,13 +9,40 @@ class ProfileScreen extends StatelessWidget {
 
   final Student student;
 
+  /// At this width the card and the details sit side by side.
+  static const _wideLayout = 720.0;
+
   @override
   Widget build(BuildContext context) {
+    final card = IdCard(student: student);
+    final about = AboutSection(student: student);
+
     return Scaffold(
       appBar: AppBar(title: const Text('My profile')),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
-        child: IdCard(student: student),
+      body: SafeArea(
+        child: LayoutBuilder(
+          builder: (context, constraints) => SingleChildScrollView(
+            padding: const EdgeInsets.all(16),
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 960),
+                child: constraints.maxWidth >= _wideLayout
+                    ? Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(child: card),
+                          const SizedBox(width: 16),
+                          Expanded(child: about),
+                        ],
+                      )
+                    : Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [card, const SizedBox(height: 8), about],
+                      ),
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }
