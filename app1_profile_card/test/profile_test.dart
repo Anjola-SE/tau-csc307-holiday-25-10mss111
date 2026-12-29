@@ -89,4 +89,59 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(student.bio), findsOneWidget);
   });
+
+  testWidgets('level can be corrected but the matric number is locked', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1080, 2700);
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(const ProfileApp());
+    await tester.tap(find.byTooltip('Edit profile'));
+    await tester.pumpAndSettle();
+
+    final matric = tester.widget<TextFormField>(
+      find.widgetWithText(TextFormField, 'Matric number'),
+    );
+    expect(matric.enabled, isFalse);
+
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'Full name'),
+      'Ada Obi',
+    );
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'GitHub username'),
+      '@adaobi',
+    );
+    await tester.tap(find.text('300 Level'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('400 Level').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpWidget(const ProfileApp());
+    await tester.pumpAndSettle();
+    expect(find.text('Ada Obi'), findsOneWidget);
+    expect(find.text('400 Level'), findsOneWidget);
+    expect(find.text('@adaobi'), findsOneWidget);
+    expect(find.text(student.matricNumber), findsOneWidget);
+  });
+
+  testWidgets('edit form rejects bad details', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2700);
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(const ProfileApp());
+    await tester.tap(find.byTooltip('Edit profile'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.widgetWithText(TextFormField, 'Full name'), '');
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'Email'),
+      'not an email',
+    );
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect(find.text('Enter your full name'), findsOneWidget);
+    expect(find.text('Enter a valid email'), findsOneWidget);
+  });
 }

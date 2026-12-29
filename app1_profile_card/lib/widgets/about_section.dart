@@ -6,16 +6,21 @@ import 'bio_card.dart';
 
 /// Bio and contact details. Tapping a contact copies it.
 class AboutSection extends StatelessWidget {
-  const AboutSection({super.key, required this.student});
+  const AboutSection({
+    super.key,
+    required this.student,
+    required this.onBioChanged,
+  });
 
   final Student student;
+  final ValueChanged<String> onBioChanged;
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        BioCard(defaultBio: student.bio),
+        BioCard(bio: student.bio, onChanged: onBioChanged),
         const SizedBox(height: 8),
         Card(
           clipBehavior: Clip.antiAlias,

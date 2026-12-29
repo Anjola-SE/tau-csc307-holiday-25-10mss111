@@ -1,43 +1,18 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
-/// Shows the bio. Tapping the card edits it, and the text stays on the device.
-class BioCard extends StatefulWidget {
-  const BioCard({super.key, required this.defaultBio});
+/// Shows the bio. Tapping the card edits it.
+class BioCard extends StatelessWidget {
+  const BioCard({super.key, required this.bio, required this.onChanged});
 
-  /// Shown until the student saves their own bio.
-  final String defaultBio;
+  final String bio;
+  final ValueChanged<String> onChanged;
 
-  @override
-  State<BioCard> createState() => _BioCardState();
-}
-
-class _BioCardState extends State<BioCard> {
-  static const _storageKey = 'bio';
-
-  late String _bio = widget.defaultBio;
-
-  @override
-  void initState() {
-    super.initState();
-    _load();
-  }
-
-  Future<void> _load() async {
-    final preferences = await SharedPreferences.getInstance();
-    final saved = preferences.getString(_storageKey);
-    if (saved != null && mounted) setState(() => _bio = saved);
-  }
-
-  Future<void> _edit() async {
+  Future<void> _edit(BuildContext context) async {
     final edited = await showDialog<String>(
       context: context,
-      builder: (_) => _BioDialog(initialBio: _bio),
+      builder: (_) => _BioDialog(initialBio: bio),
     );
-    if (edited == null || !mounted) return;
-    setState(() => _bio = edited);
-    final preferences = await SharedPreferences.getInstance();
-    await preferences.setString(_storageKey, edited);
+    if (edited != null) onChanged(edited);
   }
 
   @override
@@ -46,7 +21,7 @@ class _BioCardState extends State<BioCard> {
     return Card(
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: _edit,
+        onTap: () => _edit(context),
         child: Padding(
           padding: const EdgeInsets.all(20),
           child: Column(
@@ -69,7 +44,7 @@ class _BioCardState extends State<BioCard> {
               ),
               const SizedBox(height: 8),
               Text(
-                _bio.isEmpty ? 'Tap to write something about you.' : _bio,
+                bio.isEmpty ? 'Tap to write something about you.' : bio,
                 style: theme.textTheme.bodyLarge,
               ),
             ],

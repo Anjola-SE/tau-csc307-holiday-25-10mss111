@@ -24,6 +24,27 @@ class Student {
   /// Optional asset path, e.g. `assets/me.jpg`. Initials are shown without it.
   final String? photoAsset;
 
+  /// There is no matric number here because students cannot change it.
+  Student copyWith({
+    String? fullName,
+    String? department,
+    String? level,
+    String? bio,
+    String? email,
+    String? phone,
+    String? github,
+  }) => Student(
+    fullName: fullName ?? this.fullName,
+    matricNumber: matricNumber,
+    department: department ?? this.department,
+    level: level ?? this.level,
+    bio: bio ?? this.bio,
+    email: email ?? this.email,
+    phone: phone ?? this.phone,
+    github: github ?? this.github,
+    photoAsset: photoAsset,
+  );
+
   /// First letters of the first two names, e.g. "Ada Obi" -> "AO".
   String get initials => fullName
       .trim()

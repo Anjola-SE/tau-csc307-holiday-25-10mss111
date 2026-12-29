@@ -4,9 +4,10 @@ import '../models/student.dart';
 
 /// The front of the ID: avatar, name, matric number, department and level.
 class IdCard extends StatelessWidget {
-  const IdCard({super.key, required this.student});
+  const IdCard({super.key, required this.student, required this.onEdit});
 
   final Student student;
+  final VoidCallback onEdit;
 
   @override
   Widget build(BuildContext context) {
@@ -21,10 +22,22 @@ class IdCard extends StatelessWidget {
         children: [
           Container(
             color: colors.primary,
-            padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 20),
-            child: Text(
-              'Student ID',
-              style: text.titleMedium?.copyWith(color: colors.onPrimary),
+            padding: const EdgeInsets.only(left: 20, right: 8),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    'Student ID',
+                    style: text.titleMedium?.copyWith(color: colors.onPrimary),
+                  ),
+                ),
+                IconButton(
+                  tooltip: 'Edit profile',
+                  onPressed: onEdit,
+                  color: colors.onPrimary,
+                  icon: const Icon(Icons.edit_outlined),
+                ),
+              ],
             ),
           ),
           Padding(
