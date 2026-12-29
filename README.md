@@ -1,6 +1,6 @@
 # TAU CSC307 Holiday Project
 
-- **Full name:** YOUR FULL NAME
+- **Full name:** OLAGODO Anjolaoluwa Boluwatife
 - **Matric number:** YOUR MATRIC NUMBER
 - **Flutter version:** 3.50.4 (stable), Dart 3.14.4
 
