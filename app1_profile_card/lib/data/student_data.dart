@@ -9,7 +9,7 @@ const student = Student(
   bio:
       'Software engineering student learning Flutter through the CSC307 '
       'holiday project.',
-  email: 'you@example.com',
+  email: 'olagodo.anjolaoluwa.3018@st.tau.edu.ng',
   phone: '+234 800 000 0000',
-  github: 'your-github',
+  github: 'Anjola-SE',
 );
