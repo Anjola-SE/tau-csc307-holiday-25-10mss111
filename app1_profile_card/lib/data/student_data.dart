@@ -1,9 +1,9 @@
 import '../models/student.dart';
 
-// TODO: replace these placeholders with your own details.
+// Starting details. The matric number can only be changed here.
 const student = Student(
   fullName: 'OLAGODO Anjolaoluwa Boluwatife',
-  matricNumber: 'MATRIC-NO',
+  matricNumber: '25/10MSS111',
   department: 'Software Engineering',
   level: '300 Level',
   bio:

@@ -1,7 +1,7 @@
 # TAU CSC307 Holiday Project
 
 - **Full name:** OLAGODO Anjolaoluwa Boluwatife
-- **Matric number:** YOUR MATRIC NUMBER
+- **Matric number:** 25/10MSS111
 - **Flutter version:** 3.50.4 (stable), Dart 3.14.4
 
 Two separate Flutter apps. To run one, open its folder and use:
