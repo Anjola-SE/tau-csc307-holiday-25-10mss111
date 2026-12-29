@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../models/student.dart';
+import 'bio_card.dart';
 
 /// Bio and contact details. Tapping a contact copies it.
 class AboutSection extends StatelessWidget {
@@ -11,23 +12,10 @@ class AboutSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final text = Theme.of(context).textTheme;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('About me', style: text.titleMedium),
-                const SizedBox(height: 8),
-                Text(student.bio, style: text.bodyLarge),
-              ],
-            ),
-          ),
-        ),
+        BioCard(defaultBio: student.bio),
         const SizedBox(height: 8),
         Card(
           clipBehavior: Clip.antiAlias,
