@@ -17,11 +17,13 @@ The apps need Flutter 3.47 or later, because Material widgets now come from the
 ## App 1: Student Digital ID and Profile Card
 
 Profile card with contact tiles and a light/dark switch. Tap a contact to copy it.
-The details are in `app1_profile_card/lib/data/student_data.dart`.
+Students can edit their bio and details, which are saved on the device. The matric
+number is locked.
+The starting details are in `app1_profile_card/lib/data/student_data.dart`.
 
-|Light|Dark|
-|---|---|
-|<img src="app1_profile_card/screenshots/light.png" width="240" alt="light">|<img src="app1_profile_card/screenshots/dark.png" width="240" alt="dark">|
+|Light|Dark|Edit profile|Add to bio|
+|---|---|---|---|
+|<img src="app1_profile_card/screenshots/light.png" width="240" alt="light">|<img src="app1_profile_card/screenshots/dark.png" width="240" alt="dark">|<img src="app1_profile_card/screenshots/edit_profile.png" width="240" alt="edit profile">|<img src="app1_profile_card/screenshots/edit_bio.png" width="240" alt="add to bio">|
 
 ## App 2: Smart Unit and CGPA Calculator
 
